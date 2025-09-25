@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Tabla de Puntuaciones</title>
+  <style>
+    body { font-family: sans-serif; background: #1a1a1a; color: #fff; text-align: center; }
+    table { width: 80%; margin: auto; border-collapse: collapse; background: #2e2e2e; }
+    th, td { padding: 10px; border: 1px solid #444; }
+    th { background-color: #444; }
+  </style>
+</head>
+<body>
+    <br>
+  <h1>🏆 Tabla de Puntuaciones</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>Jugador</th>
+        <th>Victorias</th>
+        <th>Partidas</th>
+        <th>Cartas Jugadas</th>
+      </tr>
+    </thead>
+    <tbody id="tablaEstadisticas"></tbody>
+  </table>
+  <button onclick="window.location.href='blackjack.html'" style="
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #00bbd0;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+">⬅ Volver al Juego</button>
+  <script>
+    function cargarXML() {
+      const xmlString = localStorage.getItem("estadisticasXML");
+      if (!xmlString) return;
+
+      const parser = new DOMParser();
+      const xmlDoc = parser.parseFromString(xmlString, "text/xml");
+      const jugadores = Array.from(xmlDoc.getElementsByTagName("jugador"));
+
+      // Ordenar por victorias descendente
+      jugadores.sort((a, b) => {
+        return parseInt(b.getAttribute("victorias")) - parseInt(a.getAttribute("victorias"));
+      });
+
+      const tabla = document.getElementById("tablaEstadisticas");
+
+      jugadores.forEach(j => {
+        const fila = document.createElement("tr");
+        fila.innerHTML = `
+          <td>${j.getAttribute("nombre")}</td>
+          <td>${j.getAttribute("victorias")}</td>
+          <td>${j.getAttribute("partidas")}</td>
+          <td>${j.getAttribute("cartas")}</td>
+        `;
+        tabla.appendChild(fila);
+      });
+    }
+
+    window.onload = cargarXML;
+  </script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background-image: url('imagenes/fondowapo.jpg');
+    background-size: cover;
+    background-position: center;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+.container {
+    text-align: center;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 30px;
+    border-radius: 15px;
+}
+#instrucciones {
+    display: block;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 30px;
+    text-align: center;
+    margin-top: 50px;
+    border-radius: 15px;
+}
+.menu button {
+    padding: 15px 30px;
+    margin: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    background-color: #00bbd0;
+    border: none;
+    color: black;
+    border-radius: 10px;
+}
+.menu button:hover {
+    background-color: #ffcc00;
+    color: black;
+}
+h1 {
+    font-size: 3em;
+    margin-bottom: 20px;
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Black Jack</title>
+		<link rel="icon" href="imagenes/icono.png" type="image/x-icon">
+		<link rel="stylesheet" href="styleBJ.css" />
+		<script src="blackjack1.js" defer></script>
+	</head>
+
+	<body>
+		<nav>
+			<ul>
+				<!--Menú para cambiar de página-->
+				<li><a href="#" onclick="mostrarSeccion('juego')">🎰 Jugar</a></li>
+				<li><a href="#" onclick="mostrarSeccion('instrucciones')">📜 Instrucciones</a></li>
+				<li><a href="#" onclick="mostrarSeccion('estadisticas')">📊 Estadísticas</a></li>
+				<li><a href="estadisticas.html">🏆 Puntuaciones</a></li>
+				<li><a href="#" onclick="mostrarSeccion('escape')">🚪 Escape</a></li>
+			</ul>
+		</nav>
+		<!--Sección del Juego-->
+		<section id="juego">
+		<div id="title">Juego del Blackjack</div>
+		<div id="canvasDiv"><canvas id="canvas"></canvas></div>
+		<div id="botones">
+			<input type="button" value="Pedir Carta" onclick="pedir()" id="pedir" class="button" > <!--Botón de pedir carta-->
+			<input type="button" value="Jugar otra vez!" id="reset" onclick="jugardenuevo()" > <!--Botón para reiniciar-->
+			<input type="button" value="Plantarme" onclick="plantarse()" id="plantar" class="button" > <!--Botón para plantar jugada-->
+		</div>
+		<div id="info"></div>
+		</section>
+		<!-- Sección de Instrucciones -->
+		<section id="instrucciones" class="oculto">
+			<h2 class="instrucciones">📜 Instrucciones</h2>
+			<p class="instrucciones-texto">El objetivo del juego es alcanzar 21 puntos sin pasarse.</p>
+			<p class="instrucciones-texto">Si el crupier tiene más puntos que tú sin pasarse de 21, pierdes.</p>
+			<p class="instrucciones-texto">Puedes pedir más cartas o plantarte cuando lo desees.</p>
+			<h3>📌 Valor de las cartas</h3>
+    <p class="instrucciones-texto">Las cartas tienen los siguientes valores:</p>
+
+    <div class="cartas-explicacion">
+        <div class="carta">
+            <img src="cartas/1H.svg" alt="As de Corazones">
+            <p><b>As (A)</b>: Vale 1 o 11, según convenga al jugador.</p>
+        </div>
+
+        <div class="carta">
+            <img src="cartas/10S.svg" alt="10 de Espadas">
+            <p><b>10, J, Q, K</b>: Valen 10 puntos cada uno.</p>
+        </div>
+
+        <div class="carta">
+            <img src="cartas/5D.SVG" alt="5 de Diamantes">
+            <p><b>Cartas 2-9</b>: Valen su número correspondiente.</p>
+        </div>
+    </div>
+
+    <p class="instrucciones-texto">Los Ases pueden valer uno(1) u once(11) según la decisión del jugador.</p>
+		</section>
+		<!-- Sección de Estadísticas -->
+		 <section id="estadisticas" class="oculto">
+		<div>
+  		<h3>📊 Estadísticas del Jugador</h3>
+  		<p><strong>Jugador:</strong> <span id="nombre"></span></p>
+  		<p><strong>Partidas Totales:</strong> <span id="partidas"></span></p>
+  		<p><strong>Victorias:</strong> <span id="victorias"></span></p>
+  		<p><strong>Cartas Jugadas:</strong> <span id="cartas"></span></p>
+		</div>
+		</section>
+		<!-- Sección de Escape -->
+		<section id="escape" class="oculto">
+			<h2>🚪 Escape</h2>
+			<p>¿Quieres salir del juego? Pulsa el botón de abajo.</p>
+			<button onclick="salirDelJuego()">Salir</button>
+		</section>
+		<script src="menu.js"></script>
+		<script src="blackjack1.js"></script>
+	</body>
+</html>

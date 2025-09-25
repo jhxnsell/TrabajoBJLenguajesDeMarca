@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blackjack - Inicio</title>
+    <link rel="icon" href="imagenes/icono.png" type="image/x-icon">
+    <link rel="stylesheet" href="estiloInicio.css">
+    <script src="menu.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <h1>🎴 Blackjack 🎴</h1>
+        <div class="menu"> <!--Hello-->
+            <!--Inicio con dos botones para las instrucciones y el juego-->
+             <label for="nombreJugador">Introduce tu nombre:</label><br>
+            <input type="text" id="nombreJugador" placeholder="Tu nombre aquí"><br><br>
+            <button onclick="irAJuego()">🎮 Jugar</button>
+            <button onclick="window.location.href='blackjack.html?seccion=instrucciones'">📖 Instrucciones</button>
+        </div>
+    </div>
+    <section id="instrucciones" class="instrucciones">
+        <!--Explicación básica del blackjack-->
+        <h2 class="container">📖 Lo más básico del BlackJack</h2>
+        <p>El objetivo del juego es alcanzar 21 puntos sin pasarse...</p>
+        <p>Puedes pedir cartas o plantarte según tu estrategia.</p>
+    </section>
+</body>
+</html>
